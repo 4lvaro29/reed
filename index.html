@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>newreed · Insumos para colegios y empresas</title>
+    <meta
+      name="description"
+      content="newreed: catálogo web de insumos institucionales para colegios y empresas: insignias, corbatas, poleras, buzos, bordados, medallas y artículos de premiación. Cuadrícula de productos con filtros por sector y categoría, y formulario para agregar productos con imagen y descripción. Diseño neutro, similar a una tienda o catálogo de uniformes."
+    />
+    <link rel="icon" type="image/png" href="assets/img/isotipo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img class="logo" src="assets/img/isotipo.png" alt="" width="40" height="40" />
+          <span>newreed<small>Insumos para colegios y empresas</small></span>
+        </div>
+        <button
+          class="burger"
+          id="burger"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path id="bp" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <nav class="menu" id="menu" aria-label="Menú principal" hidden>
+          <a href="#contacto">Contacto</a>
+          <hr />
+          <button type="button" id="addBtn">+ Agregar producto</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" aria-roledescription="carousel" aria-label="Portada">
+      <img
+        class="slide on"
+        src="assets/img/hero/portada-1.jpg"
+        alt="Desfile escolar con estudiantes portando un estandarte institucional"
+      />
+      <img
+        class="slide slide--focus-center"
+        src="assets/img/hero/portada-2.jpg"
+        alt="Estudiante luciendo la insignia esmaltada del colegio en su chaleco"
+      />
+      <div class="in wrap">
+        <h1>Todo para vestir e identificar a tu institución</h1>
+        <p>
+          Uniformes, bordados, insignias y artículos de premiación para colegios y empresas. Elige
+          un producto y solicita tu cotización.
+        </p>
+      </div>
+      <button class="nav prev" type="button" aria-label="Imagen anterior">&#8249;</button>
+      <button class="nav next" type="button" aria-label="Imagen siguiente">&#8250;</button>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <main class="wrap" id="catalog">
+      <div class="tabs" role="group" aria-label="Sector" id="tabs"></div>
+      <div class="tools">
+        <input
+          class="search"
+          id="q"
+          type="search"
+          placeholder="Buscar producto…"
+          aria-label="Buscar producto"
+        />
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar por categoría" id="chips"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </main>
+
+    <main class="wrap" id="quoteView" hidden>
+      <button class="back" id="qBack" type="button">&larr; Volver al catálogo</button>
+      <h1 class="qh">Solicitar cotización</h1>
+      <div class="qgrid">
+        <section class="qprev" id="qPrev" aria-label="Vista previa del producto"></section>
+        <section class="qform" aria-labelledby="qFormTitle">
+          <div id="qFields">
+            <h2 id="qFormTitle">Tus datos</h2>
+            <p class="hint">
+              Indica cuántas unidades necesitas y el correo donde recibirás la cotización.
+            </p>
+            <div id="qMeasureBox" hidden>
+              <label for="qMeasure" id="qMeasureL">Medida</label>
+              <input class="f" id="qMeasure" type="text" maxlength="60" autocomplete="off" />
+            </div>
+            <div id="qSizesBox" hidden>
+              <div class="lbl" id="qSizesL">Tallas y cantidades</div>
+              <p class="hint">Elige las tallas que necesitas e indica la cantidad de cada una.</p>
+              <div class="sizes" id="qSizeChips" role="group" aria-labelledby="qSizesL"></div>
+              <div id="qSizeRows"></div>
+              <p class="total" id="qTotal" aria-live="polite">Total: 0 unidades</p>
+            </div>
+            <div id="qQtyBox">
+              <label for="qQty">Cantidad</label>
+              <input
+                class="f"
+                id="qQty"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="Ej: 50"
+              />
+            </div>
+            <div id="qNotesBox" hidden>
+              <label for="qNotes">Observaciones (opcional)</label>
+              <textarea class="f" id="qNotes" maxlength="300"></textarea>
+            </div>
+            <label for="qContact">Correo de quien cotiza</label>
+            <input
+              class="f"
+              id="qContact"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="correo@ejemplo.cl"
+            />
+            <div class="err" id="qErr" role="alert"></div>
+            <div class="actions">
+              <button class="btn tertiary" data-qback type="button">Cancelar</button>
+              <a class="btn" id="qMail" target="_blank" rel="noopener" href="#">Enviar solicitud</a>
+            </div>
+          </div>
+          <div id="qDone" hidden>
+            <h2>¡Solicitud lista!</h2>
+            <p class="hint">
+              Se abrió tu aplicación de correo con los datos de la cotización. Envía el mensaje para
+              completar la solicitud y te responderemos a tu correo.
+            </p>
+            <div class="actions">
+              <button class="btn" data-qback type="button">Volver al catálogo</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="contacto">
+      <div class="wrap">
+        <strong class="footer-title">Contacto</strong><br />© newreed · Cotizaciones por volumen ·
+        Personalización con logo e institución · contacto@ejemplo.cl
+      </div>
+    </footer>
+
+    <dialog id="detail" aria-labelledby="dTitle"><div class="dl" id="dBody"></div></dialog>
+
+    <dialog id="form" aria-labelledby="fTitle">
+      <div class="dl">
+        <h2 id="fTitle">Agregar producto</h2>
+        <label for="fName">Nombre</label>
+        <input class="f" id="fName" maxlength="60" autocomplete="off" />
+        <div class="row">
+          <div>
+            <label for="fSector">Sector</label>
+            <select class="f" id="fSector">
+              <option>Colegios</option>
+              <option>Empresas</option>
+            </select>
+          </div>
+          <div>
+            <label for="fCat">Categoría</label>
+            <input
+              class="f"
+              id="fCat"
+              list="cats"
+              maxlength="30"
+              placeholder="Ej: Poleras"
+              autocomplete="off"
+            />
+            <datalist id="cats"></datalist>
+          </div>
+        </div>
+        <label for="fDesc">Descripción</label>
+        <textarea class="f" id="fDesc" maxlength="400"></textarea>
+        <label for="fImg">Imagen</label>
+        <input class="f" id="fImg" type="file" accept="image/*" />
+        <p class="hint">Se reduce automáticamente. Opcional.</p>
+        <img class="preview" id="prev" alt="Vista previa" />
+        <div class="err" id="err" role="alert"></div>
+        <div class="actions">
+          <button class="btn tertiary" id="fCancel" type="button">Cancelar</button>
+          <button class="btn secondary" id="fSave" type="button">Guardar producto</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

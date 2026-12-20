@@ -448,7 +448,7 @@ header {
 }
 .card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
@@ -456,6 +456,7 @@ header {
   text-align: left;
   cursor: pointer;
   padding: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 .card:hover {
   border-color: var(--thread);

@@ -38,7 +38,7 @@ window.SITE = {
     },
     {
       id: "s4",
-      name: "Polerón de colegio",
+      name: "Polerón de colegio - 4tos medio",
       sector: "Colegios",
       cat: "Polerones",
       desc: "Polerón con capucha y bolsillo canguro, en combinaciones de colores a elección. Nombre o logo bordado al frente y diseño bordado o estampado en la espalda, ideal para generaciones y promociones.",

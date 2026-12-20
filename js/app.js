@@ -191,86 +191,86 @@
   });
 
   // ===== Modal: agregar producto =====
-  var frm = $("form"),
-    imgData = "";
-  function openForm() {
-    $("cats").innerHTML = Object.keys(
-      all().reduce(function (a, p) {
-        a[p.cat] = 1;
-        return a;
-      }, {}),
-    )
-      .map(function (c) {
-        return '<option value="' + esc(c) + '">';
-      })
-      .join("");
-    ["fName", "fCat", "fDesc", "fImg"].forEach(function (i) {
-      $(i).value = "";
-    });
-    imgData = "";
-    $("prev").style.display = "none";
-    $("err").textContent = "";
-    frm.showModal();
-    lockScroll();
-    $("fName").focus();
-  }
-  $("addBtn").addEventListener("click", openForm);
-  $("fCancel").addEventListener("click", function () {
-    frm.close();
-  });
-  frm.addEventListener("click", function (e) {
-    if (e.target === frm) frm.close();
-  });
-  $("fImg").addEventListener("change", function (e) {
-    var f = e.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () {
-      var im = new Image();
-      im.onload = function () {
-        var m = 640,
-          k = Math.min(1, m / Math.max(im.width, im.height)),
-          c = document.createElement("canvas");
-        c.width = Math.round(im.width * k);
-        c.height = Math.round(im.height * k);
-        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-        imgData = c.toDataURL("image/jpeg", 0.8);
-        $("prev").src = imgData;
-        $("prev").style.display = "block";
-      };
-      im.onerror = function () {
-        $("err").textContent = "No se pudo leer la imagen.";
-      };
-      im.src = r.result;
-    };
-    r.readAsDataURL(f);
-  });
-  $("fSave").addEventListener("click", function () {
-    var n = $("fName").value.trim(),
-      c = $("fCat").value.trim(),
-      d = $("fDesc").value.trim();
-    if (!n || !c || !d) {
-      $("err").textContent = "Completa nombre, categoría y descripción.";
-      return;
-    }
-    user.push({
-      id: "u" + Date.now(),
-      name: n,
-      sector: $("fSector").value,
-      cat: c,
-      desc: d,
-      img: imgData,
-    });
-    if (!save()) {
-      user.pop();
-      $("err").textContent = "No hay espacio para guardar esta imagen. Prueba con una más liviana.";
-      return;
-    }
-    sector = $("fSector").value;
-    cat = "Todas";
-    frm.close();
-    render();
-  });
+  // var frm = $("form"),
+  //   imgData = "";
+  // function openForm() {
+  //   $("cats").innerHTML = Object.keys(
+  //     all().reduce(function (a, p) {
+  //       a[p.cat] = 1;
+  //       return a;
+  //     }, {}),
+  //   )
+  //     .map(function (c) {
+  //       return '<option value="' + esc(c) + '">';
+  //     })
+  //     .join("");
+  //   ["fName", "fCat", "fDesc", "fImg"].forEach(function (i) {
+  //     $(i).value = "";
+  //   });
+  //   imgData = "";
+  //   $("prev").style.display = "none";
+  //   $("err").textContent = "";
+  //   frm.showModal();
+  //   lockScroll();
+  //   $("fName").focus();
+  // }
+  // $("addBtn").addEventListener("click", openForm);
+  // $("fCancel").addEventListener("click", function () {
+  //   frm.close();
+  // });
+  // frm.addEventListener("click", function (e) {
+  //   if (e.target === frm) frm.close();
+  // });
+  // $("fImg").addEventListener("change", function (e) {
+  //   var f = e.target.files[0];
+  //   if (!f) return;
+  //   var r = new FileReader();
+  //   r.onload = function () {
+  //     var im = new Image();
+  //     im.onload = function () {
+  //       var m = 640,
+  //         k = Math.min(1, m / Math.max(im.width, im.height)),
+  //         c = document.createElement("canvas");
+  //       c.width = Math.round(im.width * k);
+  //       c.height = Math.round(im.height * k);
+  //       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  //       imgData = c.toDataURL("image/jpeg", 0.8);
+  //       $("prev").src = imgData;
+  //       $("prev").style.display = "block";
+  //     };
+  //     im.onerror = function () {
+  //       $("err").textContent = "No se pudo leer la imagen.";
+  //     };
+  //     im.src = r.result;
+  //   };
+  //   r.readAsDataURL(f);
+  // });
+  // $("fSave").addEventListener("click", function () {
+  //   var n = $("fName").value.trim(),
+  //     c = $("fCat").value.trim(),
+  //     d = $("fDesc").value.trim();
+  //   if (!n || !c || !d) {
+  //     $("err").textContent = "Completa nombre, categoría y descripción.";
+  //     return;
+  //   }
+  //   user.push({
+  //     id: "u" + Date.now(),
+  //     name: n,
+  //     sector: $("fSector").value,
+  //     cat: c,
+  //     desc: d,
+  //     img: imgData,
+  //   });
+  //   if (!save()) {
+  //     user.pop();
+  //     $("err").textContent = "No hay espacio para guardar esta imagen. Prueba con una más liviana.";
+  //     return;
+  //   }
+  //   sector = $("fSector").value;
+  //   cat = "Todas";
+  //   frm.close();
+  //   render();
+  // });
   // ===== Slider de portada =====
   var sl = [].slice.call(document.querySelectorAll(".slide")),
     cur = 0,

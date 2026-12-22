@@ -536,7 +536,18 @@ dialog {
   color: var(--text);
   width: min(520px, calc(100vw - 24px));
   max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
   overflow: auto;
+}
+/* Barra de acciones fija al fondo del modal para que siempre sea visible */
+.dl .actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 18px -20px -20px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
@@ -750,6 +761,31 @@ footer {
 @media (max-width: 480px) {
   .row {
     grid-template-columns: 1fr;
+  }
+  dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .dl {
+    padding: 16px;
+  }
+  .dl h2 {
+    font-size: 18px;
+  }
+  .dl img,
+  .dl .ph {
+    max-height: 38vh;
+    max-height: 38dvh;
+  }
+  .dl .actions {
+    margin: 14px -16px -16px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .dl .actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
   .grid {
     gap: 10px;

@@ -1,12 +1,16 @@
 /**
  * Datos y configuración del sitio newreed.
  *
- * - contactEmail: correo que recibe las solicitudes de cotización.
+ * - contactEmail: correo que recibe las solicitudes de cotización. También es la vía de respaldo
+ *   cuando la API no responde.
+ * - apiUrl: dirección base de la API de cotizaciones, sin barra final (ej: "https://api.ejemplo.cl").
+ *   Si está vacía, las solicitudes se envían solo por correo.
  * - sizes: tallas disponibles por sector (se usan en el formulario de cotización).
  * - products: productos de muestra del catálogo. Las imágenes viven en assets/img/products/.
  */
 window.SITE = {
   contactEmail: "rodolfourbina.or@gmail.com",
+  apiUrl: "",
   sizes: {
     Colegios: ["4", "6", "8", "10", "12", "14", "16", "S", "M", "L", "XL", "XXL"],
     Empresas: ["S", "M", "L", "XL", "XXL"],

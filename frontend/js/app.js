@@ -391,7 +391,9 @@
     BASE_TITLE = document.title;
   var SZ = SITE.sizes,
     qsel = {},
-    qkind = "simple";
+    qkind = "simple",
+    qsending = false,
+    qmailOnly = false;
   function kindOf(p) {
     var c = String(p.cat || "")
       .trim()
@@ -454,6 +456,9 @@
       $(i).value = "";
     });
     $("qErr").textContent = "";
+    qmailOnly = false;
+    qsending = false;
+    qbtn(false);
     $("qFields").hidden = false;
     $("qDone").hidden = true;
     $("qSizesBox").hidden = qkind !== "sizes";
@@ -511,7 +516,8 @@
   function qcheck() {
     var er = $("qErr"),
       c = $("qContact").value.trim(),
-      out = { total: 0, detail: "" };
+      out = { total: 0, detail: "" },
+      rows = [];
     function bad(msg, el) {
       er.textContent = msg;
       if (el && el.focus) el.focus();
@@ -528,6 +534,7 @@
         var n = parseInt(qsel[s], 10);
         if (!(n >= 1)) return bad("Indica la cantidad de la talla " + s + ".", $("qs" + s));
         lines.push("- Talla " + s + ": " + n);
+        rows.push({ talla: s, cantidad: n });
         out.total += n;
       }
       out.detail =
@@ -537,7 +544,8 @@
         out.total +
         (out.total === 1 ? " unidad" : " unidades");
     } else {
-      var md = "";
+      var md = "",
+        nt = "";
       if (qkind === "measure") {
         md = $("qMeasure").value.trim();
         if (!md) return bad("Indica la medida.", $("qMeasure"));
@@ -547,7 +555,7 @@
       out.total = q;
       out.detail = (md ? "Medida: " + md + "\n" : "") + "Cantidad: " + q;
       if (qkind === "measure") {
-        var nt = $("qNotes").value.trim();
+        nt = $("qNotes").value.trim();
         if (nt) out.detail += "\nObservaciones: " + nt;
       }
     }
@@ -555,7 +563,105 @@
       return bad("Ingresa un correo válido.", $("qContact"));
     er.textContent = "";
     out.c = c;
+    // Datos estructurados para la API (el servidor recalcula el total).
+    out.payload = {
+      correo: c,
+      producto: { id: String(qprod.id), nombre: qprod.name, sector: qprod.sector, categoria: qprod.cat },
+      tipo: qkind === "sizes" ? "tallas" : qkind === "measure" ? "medida" : "simple",
+    };
+    if (qkind === "sizes") out.payload.tallas = rows;
+    else out.payload.cantidad = out.total;
+    if (md) out.payload.medida = md;
+    if (nt) out.payload.observaciones = nt;
     return out;
+  }
+  function qmailto(d) {
+    var m =
+      "Hola, quiero solicitar una cotización.\n\nProducto: " +
+      qprod.name +
+      " (" +
+      qprod.sector +
+      " · " +
+      qprod.cat +
+      ")\n" +
+      d.detail +
+      "\nCorreo de quien cotiza: " +
+      d.c;
+    return (
+      "mailto:" +
+      MAIL +
+      "?subject=" +
+      encodeURIComponent("Cotización: " + qprod.name) +
+      "&body=" +
+      encodeURIComponent(m)
+    );
+  }
+  function qfinish(title, text) {
+    $("qDoneTitle").textContent = title;
+    $("qDoneText").textContent = text;
+    $("qFields").hidden = true;
+    $("qDone").hidden = false;
+  }
+  function qbtn(busy, label) {
+    var a = $("qMail");
+    a.textContent = label || "Enviar solicitud";
+    if (busy) a.setAttribute("aria-disabled", "true");
+    else a.removeAttribute("aria-disabled");
+  }
+  // Envía la cotización a la API. Si no responde, ofrece enviarla por correo.
+  function qsend(d, a) {
+    if (qsending) return;
+    var er = $("qErr"),
+      ctl = "AbortController" in window ? new AbortController() : null,
+      timer = setTimeout(function () {
+        if (ctl) ctl.abort();
+      }, 10000);
+    qsending = true;
+    er.textContent = "";
+    qbtn(true, "Enviando…");
+    fetch(SITE.apiUrl.replace(/\/+$/, "") + "/api/cotizaciones", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(d.payload),
+      signal: ctl ? ctl.signal : undefined,
+    })
+      .then(function (res) {
+        return res
+          .json()
+          .catch(function () {
+            return {};
+          })
+          .then(function (body) {
+            return { status: res.status, ok: res.ok, body: body };
+          });
+      })
+      .then(function (r) {
+        if (r.ok) {
+          qbtn(false);
+          qfinish(
+            "¡Solicitud enviada!",
+            "Recibimos tu solicitud de cotización. Te responderemos al correo que indicaste.",
+          );
+        } else if (r.status === 400) {
+          // Datos que el cliente puede corregir: se muestran en el formulario.
+          er.textContent = r.body.error || "Revisa los datos e inténtalo nuevamente.";
+          qbtn(false);
+        } else {
+          throw new Error("API " + r.status);
+        }
+      })
+      .catch(function () {
+        // Sin conexión, tiempo agotado o error del servidor: respaldo por correo.
+        qmailOnly = true;
+        a.href = qmailto(d);
+        qbtn(false, "Enviar por correo");
+        er.textContent =
+          "No pudimos enviar tu solicitud automáticamente. Pulsa «Enviar por correo» para mandarla desde tu aplicación de correo.";
+      })
+      .then(function () {
+        clearTimeout(timer);
+        qsending = false;
+      });
   }
   qv.addEventListener("click", function (e) {
     if (e.target.closest("#qBack,[data-qback]")) {
@@ -577,27 +683,17 @@
       e.preventDefault();
       return;
     }
-    var m =
-      "Hola, quiero solicitar una cotización.\n\nProducto: " +
-      qprod.name +
-      " (" +
-      qprod.sector +
-      " · " +
-      qprod.cat +
-      ")\n" +
-      d.detail +
-      "\nCorreo de quien cotiza: " +
-      d.c;
-    a.href =
-      "mailto:" +
-      MAIL +
-      "?subject=" +
-      encodeURIComponent("Cotización: " + qprod.name) +
-      "&body=" +
-      encodeURIComponent(m);
+    if (SITE.apiUrl && !qmailOnly && typeof fetch === "function") {
+      e.preventDefault();
+      qsend(d, a);
+      return;
+    }
+    a.href = qmailto(d);
     setTimeout(function () {
-      $("qFields").hidden = true;
-      $("qDone").hidden = false;
+      qfinish(
+        "¡Solicitud lista!",
+        "Se abrió tu aplicación de correo con los datos de la cotización. Envía el mensaje para completar la solicitud y te responderemos a tu correo.",
+      );
     }, 400);
   });
   qv.addEventListener("input", function (e) {

@@ -6,7 +6,7 @@
  * - products: productos de muestra del catálogo. Las imágenes viven en assets/img/products/.
  */
 window.SITE = {
-  contactEmail: "contacto@ejemplo.cl",
+  contactEmail: "rodolfourbina.or@gmail.com",
   sizes: {
     Colegios: ["4", "6", "8", "10", "12", "14", "16", "S", "M", "L", "XL", "XXL"],
     Empresas: ["S", "M", "L", "XL", "XXL"],

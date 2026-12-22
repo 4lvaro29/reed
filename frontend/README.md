@@ -21,6 +21,12 @@ newreed/
 
 ## Tareas frecuentes
 
+- **Conectar el formulario a la API de cotizaciones:** pon la dirección de la API en `apiUrl`
+  de `js/data.js` (ej: `"https://api.ejemplo.cl"`, sin barra final). Con `apiUrl` vacío,
+  las solicitudes se envían solo por correo. Con la API configurada, el formulario guarda la
+  cotización en el servidor; si la API no responde (sin conexión, error del servidor o más de
+  10 segundos), el cliente ve un botón "Enviar por correo" con los datos ya cargados.
+  La API debe tener este sitio en su variable `CORS_ORIGINS`.
 - **Cambiar el correo que recibe las cotizaciones:** `contactEmail` en `js/data.js`.
   También hay un correo de ejemplo en el pie de página de `index.html`.
 - **Agregar o editar un producto:** `products` en `js/data.js` (id, name, sector, cat, desc, img).

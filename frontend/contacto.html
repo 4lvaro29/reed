@@ -73,13 +73,13 @@
               </form>
             </div>
             <div id="cDone" hidden>
-              <h2>¡Mensaje listo!</h2>
-              <p class="hint" role="status">
-                Se abrió tu aplicación de correo con tu mensaje. Envíalo para
-                completar el contacto y te responderemos a tu correo.
-              </p>
+              <h2 id="cDoneTitle"></h2>
+              <p class="hint" id="cDoneText" role="status"></p>
               <div class="actions">
-                <button class="btn tertiary" id="cAgain" type="button">
+                <button class="btn tertiary" id="cEdit" type="button" hidden>Editar mensaje</button>
+                <a class="btn" id="cReopen" href="#" hidden>Abrir correo nuevamente</a>
+                <button class="btn secondary" id="cSent" type="button" hidden>Ya lo envié</button>
+                <button class="btn tertiary" id="cAgain" type="button" hidden>
                   Escribir otro mensaje
                 </button>
               </div>

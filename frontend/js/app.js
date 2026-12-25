@@ -36,7 +36,7 @@
   }
   function visual(p) {
     return p.img
-      ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">'
+      ? '<span class="wm"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></span>'
       : '<div class="ph">' + ICON + "<span>" + esc(p.cat) + "</span></div>";
   }
 

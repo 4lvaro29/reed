@@ -27,7 +27,8 @@ newreed/
   cotización en el servidor; si la API no responde (sin conexión, error del servidor o más de
   10 segundos), el cliente ve un botón "Enviar por correo" con los datos ya cargados.
   La API debe tener este sitio en su variable `CORS_ORIGINS`.
-- **Formulario de contacto:** la sección "Contacto" (`#contacto`) tiene nombre, correo y mensaje.
+- **Formulario de contacto:** vive en su propia página, `contacto.html` (lógica en
+  `js/contacto.js`), a la que lleva el enlace "Contacto" del menú. Tiene nombre, correo y mensaje.
   Por ahora abre la aplicación de correo con el mensaje listo hacia `contactEmail`; no se guarda
   en ningún servidor.
 - **Cambiar el correo que recibe las cotizaciones:** `contactEmail` en `js/data.js`.

@@ -463,35 +463,6 @@ header {
 .card:hover {
   border-color: var(--thread);
 }
-/* Marca de agua: el logo sobre cada imagen (assets/img/marca-agua.png). */
-.wm {
-  position: relative;
-  display: block;
-  flex: none;
-}
-.wm::after,
-.hero::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  background: url("../assets/img/marca-agua.png") center / contain no-repeat;
-  opacity: 0.4;
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.85));
-}
-.wm::after {
-  inset: 0;
-  margin: auto;
-  width: 36%;
-  height: 36%;
-}
-.hero::before {
-  z-index: 1;
-  opacity: 0.7;
-  top: 16px;
-  right: 16px;
-  width: 64px;
-  height: 76px;
-}
 .ph,
 .card img {
   width: 100%;
@@ -551,11 +522,6 @@ header {
 }
 
 /* ===== Modales y formularios ===== */
-.dl .wm {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-}
 .dl img {
   display: block;
   width: auto;

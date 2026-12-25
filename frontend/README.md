@@ -35,10 +35,6 @@ newreed/
   formulario se muestra "Falta enviar tu mensaje" (pendiente) con "Editar mensaje", "Abrir correo
   nuevamente" y "Ya lo envié". Lo mismo ocurre en la cotización cuando se usa el correo; si la
   cotización se guardó en la API, se muestra "Solicitud enviada".
-- **Marca de agua:** el logo (`assets/img/marca-agua.png`, fondo transparente) se superpone en
-  todas las imágenes de producto (catálogo, detalle y cotización) y en la esquina de la portada.
-  Se ajusta en `css/styles.css` (`.wm::after`, `.hero::before`: tamaño y `opacity`). Es una capa
-  visual: no modifica los archivos de imagen, así que no impide descargarlas sin la marca.
 - **Cambiar el correo que recibe las cotizaciones:** `contactEmail` en `js/data.js`.
   También hay un correo de ejemplo en el pie de página de `index.html`.
 - **Agregar o editar un producto:** `products` en `js/data.js` (id, name, sector, cat, desc, img).

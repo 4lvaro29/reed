@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contacto · Reed Confecciones</title>
+    <meta
+      name="description"
+      content="Escríbenos para consultas sobre insumos para colegios y empresas: poleras, buzos, bordados, insignias y artículos de premiación."
+    />
+    <link rel="icon" type="image/png" href="assets/img/isotipo.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="page">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html">
+          <img
+            class="logo"
+            src="assets/img/isotipo.png"
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span
+            >Reed Confecciones<small
+              >Insumos para colegios y empresas</small
+            ></span
+          >
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap grow">
+      <a class="back" href="index.html">&larr; Volver al catálogo</a>
+      <section class="contact" aria-labelledby="cTitle">
+        <div class="wrap">
+          <div class="cbox">
+            <div id="cFields">
+              <h2 id="cTitle">Contacto</h2>
+              <p class="hint">
+                ¿Tienes una consulta o necesitas algo que no está en el
+                catálogo? Escríbenos y te responderemos a tu correo.
+              </p>
+              <form id="cForm" novalidate>
+                <label for="cName">Nombre</label>
+                <input
+                  class="f"
+                  id="cName"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="name"
+                />
+                <label for="cEmail">Correo</label>
+                <input
+                  class="f"
+                  id="cEmail"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="correo@ejemplo.cl"
+                />
+                <label for="cMsg">Mensaje</label>
+                <textarea class="f" id="cMsg" maxlength="1000"></textarea>
+                <div class="err" id="cErr" role="alert"></div>
+                <div class="actions">
+                  <button class="btn" id="cSend" type="submit">
+                    Enviar mensaje
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div id="cDone" hidden>
+              <h2>¡Mensaje listo!</h2>
+              <p class="hint" role="status">
+                Se abrió tu aplicación de correo con tu mensaje. Envíalo para
+                completar el contacto y te responderemos a tu correo.
+              </p>
+              <div class="actions">
+                <button class="btn tertiary" id="cAgain" type="button">
+                  Escribir otro mensaje
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <strong class="footer-title">ReedConfecciones</strong><br />©
+        ReedConfecciones · Cotizaciones por volumen · Personalización con logo e
+        institución · rodolfourbina.or@gmail.com
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/contacto.js"></script>
+  </body>
+</html>

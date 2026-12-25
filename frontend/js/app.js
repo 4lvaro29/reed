@@ -365,12 +365,6 @@
     menu(mn.hidden);
   });
   mn.addEventListener("click", function (e) {
-    var a = e.target.closest("a");
-    if (a) {
-      e.preventDefault();
-      var t = document.getElementById("contacto");
-      if (t) t.scrollIntoView({ behavior: "smooth" });
-    }
     if (e.target.closest("a,button")) menu(false);
   });
   document.addEventListener("click", function (e) {

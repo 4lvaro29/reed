@@ -31,6 +31,10 @@ newreed/
   `js/contacto.js`), a la que lleva el enlace "Contacto" del menú. Tiene nombre, correo y mensaje.
   Por ahora abre la aplicación de correo con el mensaje listo hacia `contactEmail`; no se guarda
   en ningún servidor.
+  Como el envío depende de que el cliente pulse "Enviar" en su correo, después de enviar el
+  formulario se muestra "Falta enviar tu mensaje" (pendiente) con "Editar mensaje", "Abrir correo
+  nuevamente" y "Ya lo envié". Lo mismo ocurre en la cotización cuando se usa el correo; si la
+  cotización se guardó en la API, se muestra "Solicitud enviada".
 - **Cambiar el correo que recibe las cotizaciones:** `contactEmail` en `js/data.js`.
   También hay un correo de ejemplo en el pie de página de `index.html`.
 - **Agregar o editar un producto:** `products` en `js/data.js` (id, name, sector, cat, desc, img).

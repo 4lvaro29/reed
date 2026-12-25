@@ -26,6 +26,18 @@
     if (el.focus) el.focus();
     return null;
   }
+  function done(title, text, mailHref) {
+    $("cDoneTitle").textContent = title;
+    $("cDoneText").textContent = text;
+    $("cEdit").hidden = !mailHref;
+    $("cReopen").hidden = !mailHref;
+    $("cSent").hidden = !mailHref;
+    $("cAgain").hidden = !!mailHref;
+    if (mailHref) $("cReopen").href = mailHref;
+    $("cFields").hidden = true;
+    $("cDone").hidden = false;
+    $("cDoneTitle").scrollIntoView({ block: "nearest" });
+  }
   var form = $("cForm");
   if (!form) return;
   form.addEventListener("submit", function (e) {
@@ -45,20 +57,36 @@
       return bad("Ingresa un correo válido.", $("cEmail"));
     if (!msg) return bad("Escribe tu mensaje.", $("cMsg"));
     var body = msg + "\n\nNombre: " + name + "\nCorreo: " + mail;
-    window.location.href =
+    var href =
       "mailto:" +
       SITE.contactEmail +
       "?subject=" +
       encodeURIComponent("Contacto de " + name) +
       "&body=" +
       encodeURIComponent(body);
+    window.location.href = href;
     setTimeout(function () {
-      $("cFields").hidden = true;
-      $("cDone").hidden = false;
+      // El mensaje queda pendiente hasta que el cliente lo envíe desde su correo.
+      done(
+        "Falta enviar tu mensaje",
+        "Todavía no lo recibimos. Se abrió tu aplicación de correo con el mensaje escrito: pulsa «Enviar» allí para completar el contacto. Hasta entonces queda pendiente. Si no se abrió, usa «Abrir correo nuevamente».",
+        href,
+      );
     }, 400);
   });
   form.addEventListener("input", function (e) {
     clearFieldError(e.target);
+  });
+  $("cEdit").addEventListener("click", function () {
+    $("cDone").hidden = true;
+    $("cFields").hidden = false;
+    $("cMsg").focus();
+  });
+  $("cSent").addEventListener("click", function () {
+    done(
+      "¡Gracias!",
+      "Si enviaste el correo, lo recibiremos y te responderemos al correo que indicaste.",
+    );
   });
   $("cAgain").addEventListener("click", function () {
     form.reset();

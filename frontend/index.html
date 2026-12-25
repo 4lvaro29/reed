@@ -138,13 +138,15 @@
             </div>
           </div>
           <div id="qDone" hidden>
-            <h2 id="qDoneTitle">¡Solicitud lista!</h2>
-            <p class="hint" id="qDoneText" role="status">
-              Se abrió tu aplicación de correo con los datos de la cotización. Envía el mensaje para
-              completar la solicitud y te responderemos a tu correo.
-            </p>
+            <h2 id="qDoneTitle"></h2>
+            <p class="hint" id="qDoneText" role="status"></p>
             <div class="actions">
-              <button class="btn" data-qback type="button">Volver al catálogo</button>
+              <button class="btn tertiary" id="qEdit" type="button" hidden>Editar solicitud</button>
+              <a class="btn" id="qReopen" href="#" hidden>Abrir correo nuevamente</a>
+              <button class="btn secondary" id="qSent" type="button" hidden>Ya lo envié</button>
+              <button class="btn" id="qBackDone" data-qback type="button" hidden>
+                Volver al catálogo
+              </button>
             </div>
           </div>
         </section>

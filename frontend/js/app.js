@@ -619,11 +619,25 @@
       encodeURIComponent(m)
     );
   }
-  function qfinish(title, text) {
+  // Pantalla final. Con mailHref la solicitud queda pendiente: el cliente aún debe enviar el correo.
+  function qfinish(title, text, mailHref) {
     $("qDoneTitle").textContent = title;
     $("qDoneText").textContent = text;
+    $("qEdit").hidden = !mailHref;
+    $("qReopen").hidden = !mailHref;
+    $("qSent").hidden = !mailHref;
+    $("qBackDone").hidden = !!mailHref;
+    if (mailHref) $("qReopen").href = mailHref;
     $("qFields").hidden = true;
     $("qDone").hidden = false;
+    $("qDoneTitle").scrollIntoView({ block: "nearest" });
+  }
+  function qpending(d) {
+    qfinish(
+      "Falta enviar tu solicitud",
+      "Todavía no la recibimos. Se abrió tu aplicación de correo con la cotización escrita: pulsa «Enviar» allí para completarla. Hasta entonces queda pendiente. Si no se abrió, usa «Abrir correo nuevamente».",
+      qmailto(d),
+    );
   }
   function qbtn(busy, label) {
     var a = $("qMail");
@@ -713,11 +727,19 @@
     }
     a.href = qmailto(d);
     setTimeout(function () {
-      qfinish(
-        "¡Solicitud lista!",
-        "Se abrió tu aplicación de correo con los datos de la cotización. Envía el mensaje para completar la solicitud y te responderemos a tu correo.",
-      );
+      qpending(d);
     }, 400);
+  });
+  $("qEdit").addEventListener("click", function () {
+    $("qDone").hidden = true;
+    $("qFields").hidden = false;
+    $("qContact").focus();
+  });
+  $("qSent").addEventListener("click", function () {
+    qfinish(
+      "¡Gracias!",
+      "Si enviaste el correo, lo recibiremos y te responderemos al correo que indicaste.",
+    );
   });
   qv.addEventListener("click", function (e) {
     var chips = e.target.closest("#qSizeChips");

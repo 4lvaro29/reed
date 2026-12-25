@@ -507,26 +507,56 @@
       document.title = BASE_TITLE;
     }
   }
+  // Mensajes de error bajo el campo que corresponde.
+  function clearFieldErrors(root) {
+    var list = root.querySelectorAll(".ferr");
+    for (var i = 0; i < list.length; i++) list[i].parentNode.removeChild(list[i]);
+    list = root.querySelectorAll("[aria-invalid]");
+    for (var j = 0; j < list.length; j++) {
+      list[j].removeAttribute("aria-invalid");
+      list[j].removeAttribute("aria-describedby");
+    }
+  }
+  function clearFieldError(el, anchor) {
+    var m = document.getElementById((anchor || el).id + "Err");
+    if (m) m.parentNode.removeChild(m);
+    el.removeAttribute("aria-invalid");
+    el.removeAttribute("aria-describedby");
+  }
+  function fieldError(el, msg, anchor) {
+    var at = anchor || el,
+      d = document.createElement("div");
+    if (!at.id) at.id = el.id + "Wrap";
+    d.className = "err ferr";
+    d.id = at.id + "Err";
+    d.setAttribute("role", "alert");
+    d.textContent = msg;
+    at.parentNode.insertBefore(d, at.nextSibling);
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", d.id);
+    if (el.focus) el.focus();
+    return null;
+  }
   function qcheck() {
     var er = $("qErr"),
       c = $("qContact").value.trim(),
       out = { total: 0, detail: "" },
       rows = [];
-    function bad(msg, el) {
-      er.textContent = msg;
-      if (el && el.focus) el.focus();
-      return null;
+    function bad(msg, el, anchor) {
+      return fieldError(el, msg, anchor);
     }
+    clearFieldErrors(qv);
+    er.textContent = "";
     if (qkind === "sizes") {
       var list = SZ[qprod.sector] || SZ.Colegios,
         lines = [];
       if (!Object.keys(qsel).length)
-        return bad("Elige al menos una talla.", $("qSizeChips").querySelector("button"));
+        return bad("Elige al menos una talla.", $("qSizeChips").querySelector("button"), $("qSizeChips"));
       for (var i = 0; i < list.length; i++) {
         var s = list[i];
         if (!(s in qsel)) continue;
         var n = parseInt(qsel[s], 10);
-        if (!(n >= 1)) return bad("Indica la cantidad de la talla " + s + ".", $("qs" + s));
+        if (!(n >= 1)) return bad("Indica la cantidad de la talla " + s + ".", $("qs" + s), $("qs" + s).closest(".srow"));
         lines.push("- Talla " + s + ": " + n);
         rows.push({ talla: s, cantidad: n });
         out.total += n;
@@ -555,7 +585,6 @@
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))
       return bad("Ingresa un correo válido.", $("qContact"));
-    er.textContent = "";
     out.c = c;
     // Datos estructurados para la API (el servidor recalcula el total).
     out.payload = {
@@ -690,7 +719,16 @@
       );
     }, 400);
   });
+  qv.addEventListener("click", function (e) {
+    var chips = e.target.closest("#qSizeChips");
+    if (chips) {
+      var first = chips.querySelector("[aria-invalid]");
+      if (first) clearFieldError(first, chips);
+    }
+  });
   qv.addEventListener("input", function (e) {
+    var row = e.target.closest(".srow");
+    clearFieldError(e.target, row);
     var s = e.target.dataset && e.target.dataset.qty;
     if (s) {
       qsel[s] = e.target.value;

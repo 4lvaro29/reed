@@ -36,7 +36,7 @@
   }
   function visual(p) {
     return p.img
-      ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">'
+      ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="600" height="800">'
       : '<div class="ph">' + ICON + "<span>" + esc(p.cat) + "</span></div>";
   }
 
@@ -93,8 +93,14 @@
     $("grid").innerHTML = list.length
       ? list
           .map(function (p) {
+            var tag = p.slug ? "a" : "button",
+              attrs = p.slug ? ' href="productos/' + p.slug + '/"' : ' type="button"';
             return (
-              '<button class="card" data-id="' +
+              "<" +
+              tag +
+              ' class="card"' +
+              attrs +
+              ' data-id="' +
               p.id +
               '" aria-label="Ver ' +
               esc(p.name) +
@@ -108,7 +114,9 @@
               esc(p.name) +
               "</h3><p>" +
               esc(p.desc) +
-              "</p></div></button>"
+              "</p></div></" +
+              tag +
+              ">"
             );
           })
           .join("")
@@ -146,6 +154,11 @@
   $("grid").addEventListener("click", function (e) {
     var b = e.target.closest("[data-id]");
     if (!b) return;
+    if (b.tagName === "A") {
+      // Clic normal: abre el modal. Con Ctrl/Cmd, Shift o clic central, se abre la página del producto.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+    }
     var p = all().filter(function (x) {
       return x.id === b.dataset.id;
     })[0];

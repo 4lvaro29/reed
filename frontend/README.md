@@ -61,3 +61,21 @@ GitHub Pages…). El archivo de entrada es `index.html`.
 - La opción "+ Agregar producto" del menú guarda los productos solo en el navegador de quien la usa
   (localStorage), no en el catálogo. Para producción conviene ocultarla o conectarla a un backend.
 - Confirmar que se puede mostrar en público el nombre de la placa y el logo del jockey corporativo.
+
+## SEO
+
+Las páginas indexables (`productos/<slug>/`, `colegios/`, `empresas/`), `sitemap.xml`, `robots.txt`,
+`site.webmanifest`, `404.html` y el `<head>` del home se **generan** con:
+
+```
+node scripts/build-seo.js
+```
+
+Ejecútalo cada vez que cambies `js/data.js` (productos y textos) y sube el resultado.
+Dominio, nombre y textos del home y de los sectores están al inicio de `scripts/build-seo.js`.
+Cada producto necesita un `slug` único y su imagen en `.webp`.
+`vercel.json` define URLs limpias, cabeceras de seguridad y caché de `assets/`; en Vercel, el
+*Root Directory* del proyecto debe ser `frontend`.
+
+Después de publicar: verifica el dominio en Google Search Console (registro TXT en DonWeb),
+envía `https://www.reedconfecciones.cl/sitemap.xml` y haz lo mismo en Bing Webmaster Tools.

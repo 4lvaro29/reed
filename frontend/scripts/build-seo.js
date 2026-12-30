@@ -163,7 +163,15 @@ function header(rel, current) {
           <img class="logo" src="${rel}assets/img/isotipo-96.png" alt="" width="40" height="40" />
           <span>${BRAND}<small>${TAGLINE}</small></span>
         </a>
-        <nav class="snav" aria-label="Principal">
+        <nav class="dnav" aria-label="Principal">
+          ${link("colegios/", "Colegios", "colegios")}
+          ${link("empresas/", "Empresas", "empresas")}
+          ${link("contacto.html", "Contacto", "__contacto")}
+        </nav>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="bp" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav class="menu" id="menu" aria-label="Menú principal" hidden>
           ${link("colegios/", "Colegios", "colegios")}
           ${link("empresas/", "Empresas", "empresas")}
           ${link("contacto.html", "Contacto", "__contacto")}
@@ -226,6 +234,7 @@ function page({ rel, title, desc, canonical, jsonld, body, current, noindex }) {
     ${header(rel, current)}
     ${body}
     ${footer(rel)}
+    <script src="${rel}js/nav.js" defer></script>
   </body>
 </html>
 `;
